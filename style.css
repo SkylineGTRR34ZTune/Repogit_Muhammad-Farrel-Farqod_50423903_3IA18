@@ -1,0 +1,178 @@
+/* RESET DASAR */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Palet Warna Cyberpunk Gelap */
+    --bg-main: #0a0a0a;
+    --bg-card: #141414;
+    --accent: #00ffcc; /* Cyan Neon */
+    --text: #e0e0e0;
+    --border: #333;
+}
+
+body {
+    /* Menggunakan font bawaan Windows/Mac agar tidak perlu download */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text);
+    /* Background motif garis-garis halus murni CSS */
+    background-image: repeating-linear-gradient(
+        45deg,
+        #0a0a0a,
+        #0a0a0a 10px,
+        #0f0f0f 10px,
+        #0f0f0f 20px
+    );
+    padding-bottom: 50px;
+}
+
+/* --- TATA LETAK (GRID SYSTEM MANUAL) --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* Tengah */
+    padding-top: 20px;
+}
+
+/* Navbar Sederhana */
+nav {
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 0;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Grid untuk Kotak Game */
+.grid-game {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 250px; /* Lebar tetap agar rapi */
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+    background-color: #333; /* Warna cadangan jika gambar error */
+}
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* Badge Genre Manual */
+.badge {
+    display: inline-block;
+    background: #222;
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin: 2px;
+    border: 1px solid #444;
+}
+
+/* Tombol Manual */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--accent);
+    color: black;
+}
+
+.btn-full {
+    width: 100%;
+    display: block;
+    margin-top: 10px;
+}
+
+.btn-danger {
+    border-color: #ff4444;
+    color: #ff4444;
+}
+.btn-danger:hover { background-color: #ff4444; color: white; }
+
+/* Form Input Manual */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 4px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Halaman Detail Layout */
+.detail-layout {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    background: var(--bg-card);
+    padding: 30px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+}
+
+.detail-left { flex: 1; min-width: 300px; }
+.detail-right { flex: 2; min-width: 300px; }
+
+.detail-img-full { width: 100%; border-radius: 5px; border: 1px solid var(--accent); }
